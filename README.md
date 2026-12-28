@@ -50,14 +50,14 @@ Codyssey-Portfolio/
 
 ## 주요 기능
 
-- Hero / About / Skills / Projects / Contact / Footer 섹션 및 메뉴 이동
+- Home / About / Skills / Projects / Contact / Footer 섹션 및 메뉴 이동
 - 모바일 햄버거 메뉴, 부드러운 앵커 이동, 맨 위로 이동 버튼
 - 다크 모드 전환 및 localStorage 저장 (키: `portfolio-theme`)
 - 시스템 다크 모드 감지 (사용자가 직접 설정한 값 우선)
 - IntersectionObserver를 이용한 섹션 등장 효과
 - GitHub API의 로딩·성공·오류·빈 데이터 UI 및 재시도
 - 언어별 프로젝트 필터링
-- Hero 타이핑 효과
+- Home 타이핑 효과
 - 문의 폼 필수 입력 및 이메일 형식 검증, 필드별 오류·성공 표시
 
 문의 폼은 프런트엔드 학습용입니다. 실제 이메일 전송은 구현하지 않았으며, 성공 메시지는 입력 검증 완료를 뜻합니다. 별도 Formspree/EmailJS 계정이나 개인정보를 가정하지 않았습니다.
@@ -73,7 +73,7 @@ Codyssey-Portfolio/
 | 스크롤 Top 표시 | 스크롤 300px 이상 |
 | Observer threshold | 0.2 (섹션의 제목 요소 관찰) |
 | API 요청 타임아웃 | 15초 |
-| 타이핑 간격 | 32ms |
+| 타이핑 간격 | 120ms |
 
 동작 줄이기(prefers-reduced-motion)를 선택한 경우 부드러운 스크롤, 등장 및 타이핑 효과가 줄어듭니다. 키보드 탐색, ARIA 상태, 포커스 표시를 지원합니다.
 
@@ -153,14 +153,23 @@ const projectState = {
 
 `const`는 객체 자체를 다른 객체로 재할당하는 것을 막지만 객체의 속성은 수정할 수 있습니다. `loadProjects()`는 요청 시작 시 `projectState.status = 'loading'`으로 바꾸고, 응답에 따라 success/empty/error로 변경합니다. `renderProjects()`는 이 객체의 상태를 읽어 로딩 메시지, 프로젝트 카드, 빈 메시지 또는 오류 및 재시도 버튼을 표시합니다. 필터 클릭 시에는 `projectState.filter`만 변경하고 같은 렌더링 함수를 실행합니다. 상태와 DOM 업데이트를 구분하여 기능별 UI를 일관되게 관리합니다. 향후 React의 상태 관리 개념을 이해하기 위한 기초입니다.
 
+### Hero 타이핑 효과 (보너스 과제)
+
+- 홈페이지 접속 시 인사말이 한 글자씩 나타난다.
+- setTimeout()을 활용하여 120ms 간격으로 글자를 출력한다.
+- partIndex와 charIndex로 현재 출력 상태를 관리한다.
+- textContent를 통해 DOM을 동적으로 변경한다.
+- 모든 글자가 출력되면 함수를 종료한다.
+- 시스템의 애니메이션 감소 설정을 지원한다.
+
 ### 모바일 퍼스트 설계 이유 (#15)
 
 모바일 퍼스트(Mobile First)는 가장 작은 화면에 필요한 기본 CSS를 먼저 정의하고, 화면이 넓어질 때 `min-width` 미디어 쿼리로 배치를 확장하는 방식입니다. 좁은 화면에서도 내용과 주요 기능을 사용할 수 있도록 우선 설계하면 큰 화면에 맞춘 복잡한 배치를 작은 화면에서 제거하는 작업을 줄일 수 있고, 공통 스타일을 재사용하면서 필요한 변경만 추가할 수 있습니다.
 
 | 화면 크기 | 실제 CSS의 적용 및 변화 |
 |---|---|
-| 768px 미만 (기본 모바일) | 햄버거 버튼 표시, 네비게이션 메뉴 기본 숨김, Hero·About·Contact 세로 배치 |
-| 768px 이상 (태블릿) | 햄버거 버튼 숨김, 가로 메뉴 표시, Hero·About·Contact를 2열 배치로 확장 |
+| 768px 미만 (기본 모바일) | 햄버거 버튼 표시, 네비게이션 메뉴 기본 숨김, Home·About·Contact 세로 배치 |
+| 768px 이상 (태블릿) | 햄버거 버튼 숨김, 가로 메뉴 표시, Home·About·Contact를 2열 배치로 확장 |
 | 1024px 이상 (데스크톱) | 섹션 여백, 메뉴 간격, 프로필 폭 및 카드 간격 확대 |
 
 기본 스타일에 `.nav-menu { display: none; }`를 설정한 뒤 `@media (min-width: 768px)`에서 `.nav-menu { display: flex; }`로 전환합니다. Projects 카드는 기본부터 Grid의 `auto-fit`과 `minmax()`를 사용하므로 사용 가능한 공간에 맞춰 열 개수가 자연스럽게 바뀝니다. 이렇게 모바일에서 필요한 기능부터 완성한 후 큰 화면에서 레이아웃을 단계적으로 확장했습니다.

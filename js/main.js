@@ -279,3 +279,63 @@ if (!reducedMotion.matches) {
   };
   typeNext();
 }
+
+
+/* Home 섹션 타이핑 효과 */
+
+// 1. HTML 요소 선택
+const greeting = document.querySelector('#typing-greeting');
+const typingName = document.querySelector('#typing-name');
+const ending = document.querySelector('#typing-ending');
+
+// 2. 타이핑할 문자열 저장
+const typingParts = [
+    { element: greeting, text: '안녕하세요.' },
+    { element: typingName, text: '배지원' },
+    { element: ending, text: '입니다.' }
+];
+
+// 3. 현재 타이핑 상태를 저장하는 변수
+let partIndex = 0;
+let charIndex = 0;
+
+// 4. 타이핑 함수 정의
+const typeText = () => {
+
+    // 모든 문장을 출력했다면 함수 종료
+    if (partIndex >= typingParts.length) {
+        return;
+    }
+
+    // 현재 출력할 문장과 HTML 요소 가져오기
+    const { element, text } = typingParts[partIndex];
+
+    // 한 글자씩 화면에 추가
+    element.textContent += text[charIndex];
+    charIndex++;
+
+    // 현재 문장의 출력이 끝났는지 확인
+    if (charIndex >= text.length) {
+
+        // 다음 문장으로 이동
+        partIndex++;
+
+        // 글자 위치 초기화
+        charIndex = 0;
+    }
+
+    // 120ms 후 함수를 다시 실행
+    setTimeout(typeText, 120);
+};
+
+// 5. 타이핑 효과 시작
+// 애니메이션 감소 설정을 사용하지 않는 경우에만 실행
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    // 기존 텍스트 초기화
+    typingParts.forEach(({ element }) => {
+        element.textContent = '';
+    });
+
+    typeText();
+}
