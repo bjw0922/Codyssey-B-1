@@ -1,5 +1,5 @@
-Chromium 자동 검증 결과 (2026-12-27)
-API GET 직접 호출: HTTP 200, 공개 저장소 12개 확인.
+Chromium 자동 검증 결과 (2026-12-28, 청색 테마 적용 후)
+API GET 직접 호출: HTTP 200, 공개 저장소 4개 확인.
 브라우저 테스트: 실제 조회 응답을 재사용, 오류/빈 응답/로딩은 모의.
 
 PASS desktop, sections, profile image, API success, IntersectionObserver

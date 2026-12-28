@@ -1,20 +1,20 @@
 /* 공통 변수: 테마 변경 시 이 값만 교체한다. */
 :root {
   color-scheme: light;
-  --bg: #fafaf8;
+  --bg: #f5f8fc;
   --surface: #ffffff;
-  --tint: #f0f3f1;
-  --text: #182c28;
-  --muted: #52655f;
-  --accent: #146d5c;
-  --accent-hover: #0b5144;
+  --tint: #eaf1f7;
+  --text: #132c46;
+  --muted: #4b6076;
+  --accent: #085773;
+  --accent-hover: #103653;
   --accent-contrast: #ffffff;
-  --line: #dce5e0;
-  --header-bg: #fafaf8;
+  --line: #d7e2ef;
+  --header-bg: #f5f8fc;
   --header-scroll: #ffffff;
-  --shadow: 0 9px 28px #163e2c0d;
+  --shadow: 0 9px 28px #163a650d;
   --error: #a72b36;
-  --success: #146d5c;
+  --success: #085773;
   --font: "Segoe UI", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
   --space: 1rem;
   --radius: 12px;
@@ -22,20 +22,20 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101c1a;
-  --surface: #1b2c28;
-  --tint: #142420;
-  --text: #eaf5ef;
-  --muted: #afc4bb;
-  --accent: #72d6b4;
-  --accent-hover: #9de9ce;
-  --accent-contrast: #103329;
-  --line: #344a42;
-  --header-bg: #101c1a;
-  --header-scroll: #1b2c28;
+  --bg: #0d192b;
+  --surface: #162942;
+  --tint: #101e33;
+  --text: #edf5ff;
+  --muted: #b2c6dd;
+  --accent: #79c6f2;
+  --accent-hover: #a3ddff;
+  --accent-contrast: #0b263e;
+  --line: #354c6b;
+  --header-bg: #0d192b;
+  --header-scroll: #162942;
   --shadow: 0 9px 28px #0003;
   --error: #ff9da7;
-  --success: #84e1b9;
+  --success: #8ed0f3;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 18px); }
@@ -81,15 +81,15 @@ h1 strong { color: var(--accent); }
 .primary:hover { background: var(--accent-hover); }
 .secondary { background: var(--surface); color: var(--text); border-color: var(--line); }
 .secondary:hover { background: var(--tint); }
-.code-window { background: #172b27; color: #e3f0e8; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 48px #122d272b; border: 1px solid #344b43; }
-.code-bar { padding: 13px 16px; display: flex; align-items: center; gap: 7px; border-bottom: 1px solid #354b44; }
+.code-window { background: #12233c; color: #e4edf9; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 48px #0c23482b; border: 1px solid #30486b; }
+.code-bar { padding: 13px 16px; display: flex; align-items: center; gap: 7px; border-bottom: 1px solid #314866; }
 .dot { display: block; width: 9px; height: 9px; border-radius: 50%; }
-.red { background: #e17c7a; } .yellow { background: #f0c36b; } .green { background: #77c79b; }
-.filename { color: #b6cac1; margin-left: auto; font: .72rem monospace; }
+.red { background: #e17c7a; } .yellow { background: #f0c36b; } .green { background: #6aafd9; }
+.filename { color: #b6c9e2; margin-left: auto; font: .72rem monospace; }
 .code-window pre { padding: 20px; margin: 0; font-size: clamp(.77rem, 2.8vw, .95rem); line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
-.token { color: #d4a3ef; } .string { color: #a9e7b9; }
-.code-bottom { font: .75rem monospace; padding: 12px 20px; border-top: 1px solid #354b44; color: #b6cac1; display: flex; align-items: center; gap: 8px; }
-.online-dot { width: 7px; height: 7px; border-radius: 50%; background: #83e3ad; }
+.token { color: #d4a3ef; } .string { color: #91d5f4; }
+.code-bottom { font: .75rem monospace; padding: 12px 20px; border-top: 1px solid #314866; color: #b6c9e2; display: flex; align-items: center; gap: 8px; }
+.online-dot { width: 7px; height: 7px; border-radius: 50%; background: #7cc6f2; }
 .section { padding: 62px 0; }
 .tinted { background: var(--tint); }
 .section-heading { margin-bottom: 28px; }
@@ -108,7 +108,7 @@ h1 strong { color: var(--accent); }
 .skills-grid, .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .skill-card, .project-card, .contact-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
 .skill-card, .project-card { transition: transform .2s, box-shadow .2s, border-color .2s; }
-.skill-card:hover, .project-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 25px #146d5c19; }
+.skill-card:hover, .project-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 25px #08577319; }
 .skill-icon { display: inline-grid; place-items: center; min-width: 45px; height: 40px; padding: 0 8px; color: var(--accent); background: var(--tint); border-radius: 7px; font-family: monospace; font-weight: bold; }
 .skill-card h3 { margin-top: 12px; margin-bottom: 12px; font-size: 1.05rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
