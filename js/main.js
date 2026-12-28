@@ -247,24 +247,66 @@ fields.forEach((field) => {
     renderField(field);
   });
 });
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
+  // 1. 브라우저 기본 폼 제출 방지
   event.preventDefault();
+  // 필요한 HTML 요소 선택
+  const errorMessage = document.querySelector('#form-error');
+  const submitButton = form.querySelector('button[type="submit"]');
+  // 이미 전송 중이라면 중복 요청 방지
+  if (submitButton.disabled) return;
+  // 2. 제출 상태 변경 및 기존 메시지 숨기기
   formState.submitted = true;
   successMessage.hidden = true;
+  errorMessage.hidden = true;
+  // 3. 기존 유효성 검사 실행
   fields.forEach((field) => {
     formState.errors[field.name] = validateField(field);
     renderField(field);
   });
-  const firstInvalid = fields.find((field) => formState.errors[field.name]);
+  // 잘못된 입력값이 있는지 확인
+  const firstInvalid = fields.find(
+    (field) => formState.errors[field.name]
+  );
+  // 잘못된 입력값이 존재하면 전송하지 않음
   if (firstInvalid) {
     firstInvalid.focus();
     return;
   }
-  form.reset();
-  formState.errors = {};
-  formState.submitted = false;
-  fields.forEach(renderField);
-  successMessage.hidden = false;
+  // 4. 전송 중 버튼 상태 변경
+  submitButton.disabled = true;
+  submitButton.textContent = '전송 중...';
+  try {
+    // 5. 입력 데이터를 FormData 객체로 변환
+    const formData = new FormData(form);
+    // 6. Formspree 서버에 비동기 요청
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+    // 서버에서 정상 응답이 오지 않은 경우
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    // 7. 정상 접수 시 입력값 초기화
+    form.reset();
+    formState.errors = {};
+    formState.submitted = false;
+    fields.forEach(renderField);
+    // 접수 완료 메시지 표시
+    successMessage.hidden = false;
+  } catch (error) {
+    // 8. 전송 실패 메시지 표시
+    errorMessage.hidden = false;
+    console.error('문의 전송 오류:', error);
+  } finally {
+    // 9. 성공 여부와 관계없이 버튼 복구
+    submitButton.disabled = false;
+    submitButton.textContent = '문의 제출 →';
+  }
 });
 
 // 7. 선택 기능: 타이핑 효과(사용자가 동작 줄이기를 선택했으면 생략)
