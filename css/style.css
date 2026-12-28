@@ -1,6 +1,6 @@
 /* 공통 변수: 테마 변경 시 이 값만 교체한다. */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --bg: #f5f8fc;
   --surface: #ffffff;
   --tint: #eaf1f7;
@@ -21,7 +21,7 @@
   --header-height: 72px;
 }
 [data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: only dark;
   --bg: #0d192b;
   --surface: #162942;
   --tint: #101e33;
