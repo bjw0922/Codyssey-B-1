@@ -12,9 +12,9 @@
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header id="header">
     <nav class="container nav" aria-label="주 메뉴">
-      <a class="brand" href="#hello">BJW<span>.</span></a>
+      <a class="brand" href="#hero">BJW<span>.</span></a>
       <ul id="nav-menu" class="nav-menu">
-        <li><a href="#hello">Home</a></li>
+        <li><a href="#hero">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -28,19 +28,22 @@
   </header>
 
   <main id="main">
-    <section id="hello" class="hello">
-      <div class="container hello-inner">
-        <div class="hello-copy">
-          <p class="eyebrow">HELLO, WORLD!</p>
-          <h1>안녕하세요.<br><strong>배지원</strong>입니다.</h1>
-          <p class="hello-role">Aspiring Machine Learning Engineer</p>
-          <p class="hello-description">컴퓨터공학을 기반으로 AI와 소프트웨어 개발을 공부하며, 배운 내용을 실제 프로젝트로 구현하고 있습니다.</p>
-          <div class="hello-actions">
+    <section id="hero" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Hello, WORLD!</p>
+          <h1 aria-label="안녕하세요 배지원입니다.">
+            <span id="typing-greeting">안녕하세요.</span><br>
+            <strong id="typing-name">배지원</strong><span id="typing-ending">입니다.</span>
+          </h1>
+          <p class="hero-role">Aspiring Machine Learning Engineer</p>
+          <p class="hero-description">컴퓨터공학을 기반으로 AI와 소프트웨어 개발을 공부하며, 배운 내용을 실제 프로젝트로 구현하고 있습니다.</p>
+          <div class="hero-actions">
             <a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">→</span></a>
             <a class="button secondary" href="#contact">연락하기</a>
           </div>
         </div>
-        <div class="hello-visual" aria-hidden="true">
+        <div class="hero-visual" aria-hidden="true">
           <div class="code-window">
             <div class="code-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">developer.js</span></div>
             <pre><code><span class="token">const</span> developer = {

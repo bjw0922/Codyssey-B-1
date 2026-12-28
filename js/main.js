@@ -268,74 +268,56 @@ form.addEventListener('submit', (event) => {
 });
 
 // 7. 선택 기능: 타이핑 효과(사용자가 동작 줄이기를 선택했으면 생략)
-const heroRole = document.querySelector('.hero-role');
-if (!reducedMotion.matches) {
-  const fullText = heroRole.textContent;
-  heroRole.setAttribute('aria-label', fullText);
-  let index = 0;
-  const typeNext = () => {
-    heroRole.textContent = fullText.slice(0, ++index);
-    if (index < fullText.length) setTimeout(typeNext, 32);
-  };
-  typeNext();
-}
 
 
-/* Home 섹션 타이핑 효과 */
+// 7. Home 섹션 타이핑 효과
 
-// 1. HTML 요소 선택
-const greeting = document.querySelector('#typing-greeting');
-const typingName = document.querySelector('#typing-name');
-const ending = document.querySelector('#typing-ending');
-
-// 2. 타이핑할 문자열 저장
-const typingParts = [
-    { element: greeting, text: '안녕하세요.' },
-    { element: typingName, text: '배지원' },
-    { element: ending, text: '입니다.' }
+// 타이핑할 HTML 요소 선택
+const typingElements = [
+  document.querySelector('#typing-greeting'),
+  document.querySelector('#typing-name'),
+  document.querySelector('#typing-ending')
 ];
 
-// 3. 현재 타이핑 상태를 저장하는 변수
-let partIndex = 0;
-let charIndex = 0;
+// 시스템의 애니메이션 감소 설정 확인
+if (!reducedMotion.matches) {
 
-// 4. 타이핑 함수 정의
-const typeText = () => {
+  // 각 요소의 기존 문자열 저장
+  const texts = typingElements.map(element => element.textContent);
 
-    // 모든 문장을 출력했다면 함수 종료
-    if (partIndex >= typingParts.length) {
-        return;
+  // 기존 화면의 문자열 지우기
+  typingElements.forEach(element => {
+    element.textContent = '';
+  });
+
+  // 현재 문장과 글자의 위치를 저장
+  let partIndex = 0;
+  let charIndex = 0;
+
+  // 타이핑 함수
+  const typeNext = () => {
+
+    // 모든 문장을 출력했다면 종료
+    if (partIndex >= texts.length) return;
+
+    // 현재 문장의 글자를 하나씩 출력
+    typingElements[partIndex].textContent =
+      texts[partIndex].slice(0, ++charIndex);
+
+    // 현재 문장의 출력이 끝났다면
+    if (charIndex >= texts[partIndex].length) {
+
+      // 다음 문장으로 이동
+      partIndex++;
+
+      // 글자 위치 초기화
+      charIndex = 0;
     }
 
-    // 현재 출력할 문장과 HTML 요소 가져오기
-    const { element, text } = typingParts[partIndex];
+    // 120ms 후 반복 실행
+    setTimeout(typeNext, 120);
+  };
 
-    // 한 글자씩 화면에 추가
-    element.textContent += text[charIndex];
-    charIndex++;
-
-    // 현재 문장의 출력이 끝났는지 확인
-    if (charIndex >= text.length) {
-
-        // 다음 문장으로 이동
-        partIndex++;
-
-        // 글자 위치 초기화
-        charIndex = 0;
-    }
-
-    // 120ms 후 함수를 다시 실행
-    setTimeout(typeText, 120);
-};
-
-// 5. 타이핑 효과 시작
-// 애니메이션 감소 설정을 사용하지 않는 경우에만 실행
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-
-    // 기존 텍스트 초기화
-    typingParts.forEach(({ element }) => {
-        element.textContent = '';
-    });
-
-    typeText();
+  // 타이핑 효과 시작
+  typeNext();
 }
