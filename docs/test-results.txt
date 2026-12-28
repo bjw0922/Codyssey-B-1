@@ -1,0 +1,13 @@
+Chromium 자동 검증 결과 (2026-12-27)
+API GET 직접 호출: HTTP 200, 공개 저장소 12개 확인.
+브라우저 테스트: 실제 조회 응답을 재사용, 오류/빈 응답/로딩은 모의.
+
+PASS desktop, sections, profile image, API success, IntersectionObserver
+PASS dark mode + localStorage + refresh
+PASS scroll header + scroll top
+PASS language filter
+PASS required fields + invalid email + valid submission
+PASS loading, 403 error, retry, empty
+PASS mobile menu, smooth anchor, no overflow, tablet layout
+PASS system dark theme + reduced motion
+PASS no uncaught JavaScript errors

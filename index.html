@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="배지원의 개발 포트폴리오">
+  <title>배지원 | Developer Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header id="header">
+    <nav class="container nav" aria-label="주 메뉴">
+      <a class="brand" href="#hero">BJW<span>.</span></a>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="다크 모드 켜기" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span></button>
+        <button id="menu-toggle" class="icon-button hamburger" type="button" aria-label="메뉴 열기" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">HELLO, WORLD!</p>
+          <h1>안녕하세요.<br><strong>배지원</strong>입니다.</h1>
+          <p class="hero-role">Aspiring Machine Learning Engineer</p>
+          <p class="hero-description">컴퓨터공학을 기반으로 AI와 소프트웨어 개발을 공부하며, 배운 내용을 실제 프로젝트로 구현하고 있습니다.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#contact">연락하기</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="code-window">
+            <div class="code-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="filename">developer.js</span></div>
+            <pre><code><span class="token">const</span> developer = {
+  name: <span class="string">"BJW"</span>,
+  interests: [
+    <span class="string">"AI"</span>,
+    <span class="string">"Computer Vision"</span>,
+    <span class="string">"Software"</span>
+  ],
+  learning: <span class="token">true</span>
+};</code></pre>
+            <div class="code-bottom"><span class="online-dot"></span> Always learning</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">ABOUT</p><h2>저를 소개합니다.</h2></div>
+        <div class="about-grid">
+          <figure class="profile"><img src="images/profile.png" alt="배지원을 나타내는 프로필 이미지" width="320" height="320"><figcaption>배지원 · BJW</figcaption></figure>
+          <article class="about-copy">
+            <h3>배움을 결과물로 만드는 개발자</h3>
+            <p>컴퓨터공학을 전공했고, 머신러닝 엔지니어를 목표로 개발 역량을 쌓고 있습니다. Python을 활용한 컴퓨터 비전 프로젝트와 개발 환경 구축, Git을 활용한 버전 관리 등을 경험했습니다.</p>
+            <p>현재는 Codyssey 학습 과정을 통해 HTML, CSS, JavaScript의 기초부터 직접 구현하며 개발의 동작 원리를 익히고 있습니다.</p>
+            <dl class="facts"><div><dt>전공</dt><dd>컴퓨터공학</dd></div><div><dt>관심 분야</dt><dd>AI · 컴퓨터 비전 · 소프트웨어</dd></div><div><dt>목표</dt><dd>머신러닝 엔지니어</dd></div></dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section tinted reveal">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">SKILLS</p><h2>학습 및 활용 기술</h2><p>프로젝트에서 경험했거나 현재 학습 중인 도구입니다.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card"><span class="skill-icon" aria-hidden="true">&lt;/&gt;</span><h3>Web</h3><ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul></article>
+          <article class="skill-card"><span class="skill-icon" aria-hidden="true">AI</span><h3>AI &amp; Programming</h3><ul class="tags"><li>Python</li><li>YOLO</li><li>OpenCV</li><li>PyTorch</li></ul></article>
+          <article class="skill-card"><span class="skill-icon" aria-hidden="true">$_</span><h3>Development Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Docker</li><li>Linux</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section reveal">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">PROJECTS</p><h2>GitHub 프로젝트</h2><p>GitHub 공개 저장소의 최신 활동을 확인할 수 있습니다.</p></div>
+        <div id="project-filters" class="filters" aria-label="프로젝트 언어 필터" hidden></div>
+        <div id="project-status" class="project-status" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span> 프로젝트 로딩 중...</div>
+        <div id="project-grid" class="projects-grid" aria-busy="true"></div>
+        <a class="text-link" href="https://github.com/bjw0922" target="_blank" rel="noopener noreferrer">GitHub 프로필 방문 ↗</a>
+      </div>
+    </section>
+
+    <section id="contact" class="section tinted reveal">
+      <div class="container contact-grid">
+        <div class="section-heading"><p class="eyebrow">CONTACT</p><h2>함께 이야기해요.</h2><p>프로젝트 또는 개발과 관련된 문의를 남겨주세요.</p><p class="form-note">학습용 문의 폼으로, 입력 검증과 제출 UI를 시연합니다. 실제 이메일은 전송되지 않습니다.</p></div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field"><label for="name">이름 <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" placeholder="이름을 입력하세요" autocomplete="name" required aria-describedby="name-error"><p id="name-error" class="error" aria-live="polite"></p></div>
+          <div class="field"><label for="email">이메일 <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" placeholder="example@email.com" autocomplete="email" required aria-describedby="email-error"><p id="email-error" class="error" aria-live="polite"></p></div>
+          <div class="field"><label for="message">메시지 <span aria-hidden="true">*</span></label><textarea id="message" name="message" rows="5" placeholder="메시지를 입력하세요" required aria-describedby="message-error"></textarea><p id="message-error" class="error" aria-live="polite"></p></div>
+          <button class="button primary submit-button" type="submit">문의 제출 <span aria-hidden="true">→</span></button>
+          <p id="form-success" class="form-success" role="status" hidden>입력 검증에 성공했습니다. (실제 전송 없음)</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner"><p>© 2026 배지원. All rights reserved.</p><a href="https://github.com/bjw0922" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  </footer>
+  <button id="scroll-top" class="scroll-top icon-button" type="button" aria-label="맨 위로 이동" hidden>↑</button>
+</body>
+</html>
